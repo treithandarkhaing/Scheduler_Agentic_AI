@@ -2,9 +2,14 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 
-const API =
-  import.meta.env.VITE_API_URL ||
-  (import.meta.env.DEV ? 'http://localhost:9090/api/v1' : '/api/v1');
+// const API =
+//   import.meta.env.VITE_API_URL ||
+//   (import.meta.env.DEV ? 'http://localhost:9090/api/v1' : '/api/v1');
+
+const API = import.meta.env.DEV
+  ? (import.meta.env.VITE_API_URL || 'http://localhost:9090/api/v1')
+  : '/api/v1';
+
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 const COMPLIANCE_ACTIVITY_COLS = [
