@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: scheduler_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: scheduler_db
+      POSTGRES_USER: scheduler_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_now}
+    ports: ["5433:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scheduler_admin -d scheduler_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  backend:
+    build: ./backend
+    container_name: scheduler_backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://scheduler_admin:${POSTGRES_PASSWORD:-change_me_now}@postgres:5432/scheduler_db
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-replace-this-with-a-long-secret}
+      CORS_ORIGINS: http://localhost:5173
+      OUTPUT_DIR: /app/output
+    ports: ["9090:9090"]
+    volumes: ["./output:/app/output"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  postgres_data:

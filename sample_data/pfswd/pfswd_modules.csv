@@ -1,0 +1,9 @@
+module_order,module_code,module_name,duration_days,el_hours,fc_hours,as_hours,pp_hours,pi_hours,ap_hours,sa_hours
+1,PDWD-FED,User Interface Design (Bundled) (SF),15,6.0,9.0,9.0,6.0,10.0,40.0,0.5
+2,PDWD-PFS,Programming Fundamentals (Bundled)(SF),16,6.0,9.0,9.0,6.0,10.0,40.0,0.5
+3,PDWD-DDI,Database Design principles (Bundled) (SF),15,6.0,9.0,9.0,6.0,10.0,40.0,0.5
+4,PDWD-WDF,Web Development design (Bundled) (SF),22,6.0,9.0,9.0,6.0,10.0,100.0,0.5
+5,PDWD-DEA,Enterprise Software Development (Bundled) (SF),25,9.0,12.0,15.0,6.0,18.0,80.0,0.5
+6,PDWD-GAS,Generative AI (Bundled) (SF),22,12.0,12.0,12.0,12.0,12.0,20.0,0.5
+7,PDWD-APM,Agile Project Management,24,10.0,12.0,12.0,0.0,6.0,0.0,0.5
+8,PDWD-CPL,Capstone Project-Enterprise Software Implementation (Bundled) (SF),21,0.0,0.0,0.0,24.0,36.0,100.0,0.5

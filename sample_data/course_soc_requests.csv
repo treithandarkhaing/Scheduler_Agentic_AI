@@ -1,0 +1,5 @@
+course_name,soc_date,day,duration_in_months,mode,schedule_type,sync_session_days,async_session_days,weekday_timing,weekend_timing
+PDDS-FT,15-Feb-27,Mon,5,Full-Time,Weekdays,"Mon, Tue, Thu, Fri, Sat","Mon, Tue, Wed, Thu, Fri, Sat",19:00 - 20:00,14:00 - 17:00
+PDDS-FT,15-Mar-27,Mon,5,Full-Time,Weekdays,"Mon, Tue, Thu, Fri, Sat","Mon, Tue, Wed, Thu, Fri, Sat",19:00 - 20:00,14:00 - 17:00
+PDDS-FT,12-Apr-27,Mon,5,Full-Time,Weekdays,"Mon, Tue, Thu, Fri, Sat","Mon, Tue, Wed, Thu, Fri, Sat",19:00 - 20:00,14:00 - 17:00
+PDAA-PT,18-Jan-27,Mon,9,Full-Time,Weekdays,"Mon, Tue, Thu, Fri, Sat","Mon, Tue, Wed, Thu, Fri, Sat",19:00 - 20:00,14:00 - 17:00

@@ -1,0 +1,184 @@
+module_code,session_order,session_day,session_code,session_type,delivery_mode,topic_details,duration_hours,faculty_role
+PDWD-FED,1,1,PDWD-FED-EL01,EL,ASYNC,"Website builders, CMS, Web Development Process, Content Strategy, Persona | Business Process Design, Information Architecture, Wireframe, Storyboard",2.0,NA
+PDWD-FED,2,2,PDWD-FED-FC01,FC,SYNC,Familiarization of website design principles and best practices,3.0,Ei Thandar Khaing
+PDWD-FED,3,3,PDWD-FED-AS01,AS,SYNC,Assignment 1 - Website Design: Develop wireframes and storyboard,3.0,Ei Thandar Khaing
+PDWD-FED,4,3,PDWD-FED-AP01,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-FED,5,4,PDWD-FED-EL02,EL,ASYNC,"Markup language (HTML) - Basic Syntax, Formatting content with HTML, Elements in HTML | Styling Language (CSS) - Inline, Internal and external CSS, Syntax, Selectors, Cascading, inheritance, and specificity | Responsive Design (Bootstrap) - Containers, Basic grid layout, Rows, Responsive columns",2.0,NA
+PDWD-FED,6,4,PDWD-FED-FC02,FC,SYNC,Converting the design to web pages with style,3.0,Ei Thandar Khaing
+PDWD-FED,7,5,PDWD-FED-AS02,AS,SYNC,Assignment 2 - Website Development: Plan the content and develop the pages according to the design,3.0,Ei Thandar Khaing
+PDWD-FED,8,5,PDWD-FED-AP02,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-FED,9,6,PDWD-FED-EL03,EL,ASYNC,"Scripting Language (JavaScript & jQuery) | Single Page Application - Ajax, XMLHttpRequest, XMLHttpResponse, JSON, XML, AJAX-Server Communication with JSON | Functional, Performance & Cross-browser Testing",2.0,NA
+PDWD-FED,10,6,PDWD-FED-FC03,FC,SYNC,Integrating pages with interaction and testing,3.0,Ei Thandar Khaing
+PDWD-FED,11,7,PDWD-FED-AS03,AS,SYNC,Assignment 3 - Website Development: Add interactions and data entry forms,3.0,Ei Thandar Khaing
+PDWD-FED,12,7,PDWD-FED-AP03,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-FED,13,8,PDWD-FED-PP01,PP,SYNC,Translate business requirements and design the website,3.0,Ei Thandar Khaing
+PDWD-FED,14,8,PDWD-FED-PI01,PI,ASYNC,Develop the web pages as per the requirements | Plan the style and make it responsive,4.0,NA
+PDWD-FED,15,9,PDWD-FED-PI02,PI,ASYNC,Write JavaScript code to add interactivity and dynamic behavior to the website,4.0,NA
+PDWD-FED,16,10,PDWD-FED-AP04,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-FED,17,11,PDWD-FED-PP02,PP,SYNC,Review the website for performance and its effectiveness,3.0,Ei Thandar Khaing
+PDWD-FED,18,11,PDWD-FED-PI03,PI,ASYNC,Test and ensure the website functions correctly across different web browsers,2.0,NA
+PDWD-FED,19,12,PDWD-FED-AP05,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-FED,20,13,PDWD-FED-SA01,SA,SYNC,Summative Assessment (Per Learner),0.5,Ei Thandar Khaing
+PDWD-PFS,1,1,PDWD-PFS-EL01,EL,ASYNC,"Key programming terminologies and programming Paradigms | Problem-solving skills, Computational Thinking | Software behavioural design",2.0,NA
+PDWD-PFS,2,2,PDWD-PFS-FC01,FC,SYNC,"Familiarization with programming terms, techniques, and paradigms | Develop an algorithm and outline the solution",3.0,Ei Thandar Khaing
+PDWD-PFS,3,3,PDWD-PFS-AS01,AS,SYNC,Assignment 1 - Algorithm Development to outline the solution,3.0,Ei Thandar Khaing
+PDWD-PFS,4,3,PDWD-PFS-AP01,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-PFS,5,4,PDWD-PFS-EL02,EL,ASYNC,"Data types, Variables, | Implement conditional statements (if, else) in programs. | Use loops for repetitive tasks. | Understand the importance of modular programming. | Explore basic data structures like lists and dictionaries.",2.0,NA
+PDWD-PFS,6,4,PDWD-PFS-FC02,FC,SYNC,"Manipulation of variables, data structures, and application of conditional statements and loops | Modular programming",3.0,Ei Thandar Khaing
+PDWD-PFS,7,5,PDWD-PFS-AS02,AS,SYNC,Assignment 2 - Problem-solving using procedural programming paradigms,3.0,Ei Thandar Khaing
+PDWD-PFS,8,5,PDWD-PFS-AP02,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-PFS,9,6,PDWD-PFS-EL03,EL,ASYNC,"Principles of OOP - Encapsulation, Abstraction, Polymorphism, Inheritance, Interfaces | Object oriented design and  development. | Different types of testing (unit, integration, etc.) and its importance",2.0,NA
+PDWD-PFS,10,6,PDWD-PFS-FC03,FC,SYNC,Familiarization with Object Oriented Programming principles and Unit testing,3.0,Ei Thandar Khaing
+PDWD-PFS,11,7,PDWD-PFS-AS03,AS,SYNC,Assignment 3 - Problem-solving using Object Oriented Programming Paradigms and Unit testing,3.0,Ei Thandar Khaing
+PDWD-PFS,12,7,PDWD-PFS-AP03,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-PFS,13,8,PDWD-PFS-PP01,PP,SYNC,Translate business requirements and design the components required to interface,3.0,Ei Thandar Khaing
+PDWD-PFS,14,8,PDWD-PFS-PI01,PI,ASYNC,Formulate the business and technical requirements | Outline the solution and design the software components,4.0,NA
+PDWD-PFS,15,9,PDWD-PFS-PI02,PI,ASYNC,Develop the components designed to meet the requirements,4.0,NA
+PDWD-PFS,16,10,PDWD-PFS-AP04,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-PFS,17,11,PDWD-PFS-PP02,PP,SYNC,Develop the components and conduct to ensure the quality,3.0,Ei Thandar Khaing
+PDWD-PFS,18,11,PDWD-PFS-PI03,PI,ASYNC,Test the application and document the test results,2.0,NA
+PDWD-PFS,19,12,PDWD-PFS-AP05,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-PFS,20,13,PDWD-PFS-SA01,SA,SYNC,Summative Assessment (Per Learner),0.5,Ei Thandar Khaing
+PDWD-DDI,1,1,PDWD-DDI-EL01,EL,ASYNC,"Requirements gathering and database planning | Conceptual, Logical and Physical Design | Entity relationships diagram, Normalization",2.0,NA
+PDWD-DDI,2,2,PDWD-DDI-FC01,FC,SYNC,Familiarization of Database planning and design,3.0,Ei Thandar Khaing
+PDWD-DDI,3,3,PDWD-DDI-AS01,AS,SYNC,Assignment 1 - Application Design: Develop ERD and Normalize the design,3.0,Ei Thandar Khaing
+PDWD-DDI,4,3,PDWD-DDI-AP01,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-DDI,5,4,PDWD-DDI-EL02,EL,ASYNC,"Data definition and data manipulation  | SQL Queries, views, and store procedures | Index, database optimization",2.0,NA
+PDWD-DDI,6,4,PDWD-DDI-FC02,FC,SYNC,Implementing the database and writing queries,3.0,Ei Thandar Khaing
+PDWD-DDI,7,5,PDWD-DDI-AS02,AS,SYNC,"Assignment 2 - Database Implementation: Create the tables, views, stored procedures",3.0,Ei Thandar Khaing
+PDWD-DDI,8,5,PDWD-DDI-AP02,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-DDI,9,6,PDWD-DDI-EL03,EL,ASYNC,"Database Maintenance - backup & recovery, users management | Database Testing and documentation",2.0,NA
+PDWD-DDI,10,6,PDWD-DDI-FC03,FC,SYNC,Developing database management plan and Testing,3.0,Ei Thandar Khaing
+PDWD-DDI,11,7,PDWD-DDI-AS03,AS,SYNC,"Assignment 3 - Database Testing and Maintenance: Develop backup and recovery plan and execute structural, performance and load testing",3.0,Ei Thandar Khaing
+PDWD-DDI,12,7,PDWD-DDI-AP03,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-DDI,13,8,PDWD-DDI-PP01,PP,SYNC,Translate business requirements and design the database,3.0,Ei Thandar Khaing
+PDWD-DDI,14,8,PDWD-DDI-PI01,PI,ASYNC,"Carry out the activities related to conceptual, logical and Physical design",4.0,NA
+PDWD-DDI,15,9,PDWD-DDI-PI02,PI,ASYNC,"Write the queries, views and stored procedures | Review the design and optimize the queries",4.0,NA
+PDWD-DDI,16,10,PDWD-DDI-AP04,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-DDI,17,11,PDWD-DDI-PP02,PP,SYNC,"Plan database management, user privileges and testing",3.0,Ei Thandar Khaing
+PDWD-DDI,18,11,PDWD-DDI-PI03,PI,ASYNC,Create DB users according to the user privileges | Execute suitable testing methods to ensure the Ime mentation meets the business requirements,2.0,NA
+PDWD-DDI,19,12,PDWD-DDI-AP05,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-DDI,20,13,PDWD-DDI-SA01,SA,SYNC,Summative Assessment (Per Learner),0.5,Ei Thandar Khaing
+PDWD-WDF,1,1,PDWD-WDF-EL01,EL,ASYNC,"SDLC & Technical Design - Phases in SDLC, System Requirements Specifications, UML Diagrams",2.0,NA
+PDWD-WDF,2,2,PDWD-WDF-FC01,FC,SYNC,Familiarization of software development process and technical design,3.0,Ei Thandar Khaing
+PDWD-WDF,3,2,PDWD-WDF-AP01,AP,ASYNC,Additional Practice-Complete all the pending works,5.0,NA
+PDWD-WDF,4,3,PDWD-WDF-AS01,AS,SYNC,Assignment 1 - Application Design: Develop system block diagram and UML diagrams,3.0,Ei Thandar Khaing
+PDWD-WDF,5,3,PDWD-WDF-AP02,AP,ASYNC,Additional Practice-Complete all the pending works,5.0,NA
+PDWD-WDF,6,4,PDWD-WDF-EL02,EL,ASYNC,"Back-end development | - Handling of HTTP requests and responses, connecting with the database | - Building responses, managing the request lifecycle |  Development using MVC pattern | - Backend framework overview, developing presentation layer, data layer, web layer & application logic layer",2.0,NA
+PDWD-WDF,7,5,PDWD-WDF-FC02,FC,SYNC,Converting the design to objects and web pages,3.0,Ei Thandar Khaing
+PDWD-WDF,8,5,PDWD-WDF-AP03,AP,ASYNC,Additional Practice-Complete all the pending works,5.0,NA
+PDWD-WDF,9,6,PDWD-WDF-AS02,AS,SYNC,Assignment 2 - Application Development: Create the application components and web pages based on the functionality,3.0,Ei Thandar Khaing
+PDWD-WDF,10,6,PDWD-WDF-AP04,AP,ASYNC,Additional Practice-Complete all the pending works,5.0,NA
+PDWD-WDF,11,7,PDWD-WDF-EL03,EL,ASYNC,"Application creation with insert, update, and delete records from a database |  Login, exception handling |  Unit Testing, Integration Testing, User Acceptance Testing",2.0,NA
+PDWD-WDF,12,7,PDWD-WDF-FC03,FC,SYNC,Integrating components and testing,3.0,Ei Thandar Khaing
+PDWD-WDF,13,8,PDWD-WDF-AP05,AP,ASYNC,Additional Practice-Complete all the pending works,10.0,NA
+PDWD-WDF,14,8,PDWD-WDF-AS03,AS,SYNC,Assignment 3 - Application Development: Implement business logics and test,3.0,Ei Thandar Khaing
+PDWD-WDF,15,9,PDWD-WDF-AP06,AP,ASYNC,Additional Practice-Complete all the pending works,10.0,NA
+PDWD-WDF,16,10,PDWD-WDF-PP01,PP,SYNC,Translate business requirements and design the application,3.0,Ei Thandar Khaing
+PDWD-WDF,17,10,PDWD-WDF-PI01,PI,ASYNC,"Design front-end, back-end, and database | Develop application components as per the design",4.0,NA
+PDWD-WDF,18,11,PDWD-WDF-AP07,AP,ASYNC,Additional Practice-Complete all the pending works,10.0,NA
+PDWD-WDF,19,12,PDWD-WDF-AP08,AP,ASYNC,Additional Practice-Complete all the pending works,10.0,NA
+PDWD-WDF,20,13,PDWD-WDF-PI02,PI,ASYNC,Implement business logic and integrate front-end and back-end,4.0,NA
+PDWD-WDF,21,14,PDWD-WDF-AP09,AP,ASYNC,Additional Practice-Complete all the pending works,10.0,NA
+PDWD-WDF,22,15,PDWD-WDF-PP02,PP,SYNC,Review the application for performance and effectiveness,3.0,Ei Thandar Khaing
+PDWD-WDF,23,15,PDWD-WDF-PI03,PI,ASYNC,"Perform unit testing for individual components, Integration Testing, and User Acceptance Testing",2.0,NA
+PDWD-WDF,24,16,PDWD-WDF-AP10,AP,ASYNC,Additional Practice-Complete all the pending works,10.0,NA
+PDWD-WDF,25,17,PDWD-WDF-AP11,AP,ASYNC,Additional Practice-Complete all the pending works,10.0,NA
+PDWD-WDF,26,18,PDWD-WDF-AP12,AP,ASYNC,Additional Practice-Complete all the pending works,10.0,NA
+PDWD-WDF,27,19,PDWD-WDF-SA01,SA,SYNC,Summative Assessment (Per Learner),0.5,Ei Thandar Khaing
+PDWD-DEA,1,1,PDWD-DEA-EL01,EL,ASYNC,"Application development frameworks, tools, and methodologies. | Range of server, scripting, and mark-up languages and their effectiveness for development.",3.0,NA
+PDWD-DEA,2,2,PDWD-DEA-FC01,FC,SYNC,Familiarization of software development process and technical design in line with requirements using various tools and methodologies.,3.0,Ei Thandar Khaing
+PDWD-DEA,3,3,PDWD-DEA-AS01,AS,SYNC,Assignment 1 - Application Design: Create a project proposal with the design of components and system architecture,3.0,Ei Thandar Khaing
+PDWD-DEA,4,3,PDWD-DEA-AP01,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-DEA,5,4,PDWD-DEA-EL02,EL,ASYNC,"Internal and external quality, safety, and security requirements and standards for applications. | Quality assurance practices for application development review.",2.0,NA
+PDWD-DEA,6,4,PDWD-DEA-FC02,FC,SYNC,"Applying internal and external quality, safety, and security standards to ensure the quality of the application while developing the components",3.0,Ei Thandar Khaing
+PDWD-DEA,7,5,PDWD-DEA-AS02,AS,SYNC,Assignment 2 - Application Development: Create the application components and web pages based on the functionality,3.0,Ei Thandar Khaing
+PDWD-DEA,8,5,PDWD-DEA-AP02,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-DEA,9,6,PDWD-DEA-AS03,AS,SYNC,Assignment 2 - Application Development: Create the application components and web pages based on the functionality,3.0,Ei Thandar Khaing
+PDWD-DEA,10,6,PDWD-DEA-AP03,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-DEA,11,7,PDWD-DEA-EL03,EL,ASYNC,Guidelines and features for software and applications security of applications.,2.0,NA
+PDWD-DEA,12,7,PDWD-DEA-FC03,FC,SYNC,Ensuring security of applications,3.0,Ei Thandar Khaing
+PDWD-DEA,13,8,PDWD-DEA-AS04,AS,SYNC,Assignment 3 - Testing and Deployment - Test the application,3.0,Ei Thandar Khaing
+PDWD-DEA,14,8,PDWD-DEA-AP04,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-DEA,15,9,PDWD-DEA-EL04,EL,ASYNC,Virtual machines and containerization of application code set-up for deployment and utilization.,2.0,NA
+PDWD-DEA,16,9,PDWD-DEA-FC04,FC,SYNC,Deploying the application in virtual machines and containerisation,3.0,Ei Thandar Khaing
+PDWD-DEA,17,10,PDWD-DEA-AS05,AS,SYNC,Assignment 3 - Testing and Deployment - Set up virtual machine instances and containerization for the deployment and utilization of the application code across multiple infrastructures.,3.0,Ei Thandar Khaing
+PDWD-DEA,18,10,PDWD-DEA-AP05,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-DEA,19,11,PDWD-DEA-PP01,PP,SYNC,Translate business requirements and design the application | Implement business logic and integrate front-end and back-end,3.0,Ei Thandar Khaing
+PDWD-DEA,20,11,PDWD-DEA-PI01,PI,ASYNC,"Design front-end, back-end, and database",5.0,NA
+PDWD-DEA,21,12,PDWD-DEA-AP06,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-DEA,22,13,PDWD-DEA-PI02,PI,ASYNC,Develop front-end components,5.0,NA
+PDWD-DEA,23,14,PDWD-DEA-AP07,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-DEA,24,15,PDWD-DEA-AP08,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-DEA,25,16,PDWD-DEA-PP02,PP,SYNC,Integration of components | Review the application for performance and effectiveness,3.0,Ei Thandar Khaing
+PDWD-DEA,26,16,PDWD-DEA-PI03,PI,ASYNC,"Develop back-end components  | Perform unit testing for individual components, Integration Testing, and rectify the issues",5.0,NA
+PDWD-DEA,27,17,PDWD-DEA-AP09,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-DEA,28,18,PDWD-DEA-PI04,PI,ASYNC,Perform User Acceptance Testing and rectify the issues,3.0,NA
+PDWD-DEA,29,19,PDWD-DEA-AP10,AP,ASYNC,Additional Practice-Complete all the pending works,8.0,NA
+PDWD-DEA,30,20,PDWD-DEA-SA01,SA,SYNC,Summative Assessment (Per Learner),0.5,Ei Thandar Khaing
+PDWD-GAS,1,1,PDWD-GAS-EL01,EL,ASYNC,Understanding Generative AI Models & Tools | Fundamentals of Prompt Engineering   | Exploring Diverse Prompt Strategies for Effective AI Interactions,3.0,NA
+PDWD-GAS,2,2,PDWD-GAS-FC01,FC,SYNC,The Future of Generative AI for Enterprises - Case Study,3.0,Ei Thandar Khaing
+PDWD-GAS,3,3,PDWD-GAS-AS01,AS,SYNC,Assignment 1: Investigate best practices for crafting effective prompts to achieve desired outcomes.,3.0,Ei Thandar Khaing
+PDWD-GAS,4,3,PDWD-GAS-EL02,EL,ASYNC,Exploring case studies and examples of personalized web applications | Responsible use of generative AI techniques in designing web applications,3.0,NA
+PDWD-GAS,5,4,PDWD-GAS-FC02,FC,SYNC,Utilizing Prompts to Enhance Business Processes - Case Study,3.0,Ei Thandar Khaing
+PDWD-GAS,6,5,PDWD-GAS-AS02,AS,SYNC,Assignment 2: Analyze how these applications leverage AI to create personalized and engaging user experiences,3.0,Ei Thandar Khaing
+PDWD-GAS,7,5,PDWD-GAS-EL03,EL,ASYNC,Exploring dynamic and interactive web applications using generative AI techniques,3.0,NA
+PDWD-GAS,8,6,PDWD-GAS-FC03,FC,SYNC,Boosting Productivity with ChatGPT: Content Planning,3.0,Ei Thandar Khaing
+PDWD-GAS,9,7,PDWD-GAS-AS03,AS,SYNC,Assignment 3: Research and analyze case studies of personalized web applications that leverage AI techniques,3.0,Ei Thandar Khaing
+PDWD-GAS,10,7,PDWD-GAS-EL04,EL,ASYNC,Exploring the possibilities to integrate the front-end and back-end Testing and documentation,3.0,NA
+PDWD-GAS,11,8,PDWD-GAS-FC04,FC,SYNC,Reinventing Web Development with GenAI - Case Study,3.0,Ei Thandar Khaing
+PDWD-GAS,12,9,PDWD-GAS-AS04,AS,SYNC,Assignment 4: Experiment with frameworks and libraries for building full-stack web applications,3.0,Ei Thandar Khaing
+PDWD-GAS,13,10,PDWD-GAS-PP01,PP,SYNC,"Understanding the purpose and scope of the project. | Identifying functional and non-functional requirements such as performance, security, and scalability. | Creating user personas to understand your target audience.",3.0,Ei Thandar Khaing
+PDWD-GAS,14,10,PDWD-GAS-PI01,PI,ASYNC,Formulate the system requirements specification through prompts | Plan the user interface elements and design the user experience.,3.0,NA
+PDWD-GAS,15,11,PDWD-GAS-AP01,AP,ASYNC,Additional Practice-Complete all the pending works,5.0,NA
+PDWD-GAS,16,12,PDWD-GAS-PP02,PP,SYNC,"Developing a content strategy aligned with the project goals and target audience. | Creating compelling copy, visuals, and multimedia content.",3.0,Ei Thandar Khaing
+PDWD-GAS,17,12,PDWD-GAS-PI02,PI,ASYNC,Generate dynamic and engaging content to meet the requirements | Automating design tasks using generative AI algorithms.,3.0,NA
+PDWD-GAS,18,13,PDWD-GAS-AP02,AP,ASYNC,Additional Practice-Complete all the pending works,5.0,NA
+PDWD-GAS,19,14,PDWD-GAS-PP03,PP,SYNC,Integrating AI-generated designs into the design workflow for efficiency.,3.0,Ei Thandar Khaing
+PDWD-GAS,20,14,PDWD-GAS-PI03,PI,ASYNC,Implement the application powered by appropriate AI models,3.0,NA
+PDWD-GAS,21,15,PDWD-GAS-AP03,AP,ASYNC,Additional Practice-Complete all the pending works,5.0,NA
+PDWD-GAS,22,16,PDWD-GAS-PP04,PP,SYNC,"Developing a comprehensive testing strategy covering functional, performance, security, and compatibility testing.",3.0,Ei Thandar Khaing
+PDWD-GAS,23,16,PDWD-GAS-PI04,PI,ASYNC,"Conduct thorough testing within your web application to ensure functionality, performance, and compatibility across different devices and browsers.",3.0,NA
+PDWD-GAS,24,17,PDWD-GAS-AP04,AP,ASYNC,Additional Practice-Complete all the pending works,5.0,NA
+PDWD-GAS,25,18,PDWD-GAS-SA01,SA,SYNC,Summative Assessment (Per Learner),0.5,Ei Thandar Khaing
+PDWD-APM,1,1,PDWD-APM-EL01,EL,ASYNC,Fundamentals of Agile Project Management and Scrum  | Agile Project Management Frameworks and Planning,3.0,NA
+PDWD-APM,2,2,PDWD-APM-FC01,FC,SYNC,"Building an Agile Project Plan: Frameworks, Principles, and Scrum Implementation",3.0,Ei Thandar Khaing
+PDWD-APM,3,3,PDWD-APM-AS01,AS,SYNC,"Assignment on Building an Agile Project Plan: Frameworks, Principles, and Scrum Implementation",3.0,Ei Thandar Khaing
+PDWD-APM,4,3,PDWD-APM-EL02,EL,ASYNC,Building and Managing Agile Teams,3.0,NA
+PDWD-APM,5,4,PDWD-APM-FC02,FC,SYNC,Building and Managing Agile Teams,3.0,Ei Thandar Khaing
+PDWD-APM,6,5,PDWD-APM-AS02,AS,SYNC,Assignment on Building and Managing Agile Teams,3.0,Ei Thandar Khaing
+PDWD-APM,7,5,PDWD-APM-EL03,EL,ASYNC,"Agile Planning, Implementation, and Risk Management  | Advanced Scrum Practices and Agile Project Execution  | Agile Continuous Improvement and Growth",4.0,NA
+PDWD-APM,8,6,PDWD-APM-FC03,FC,SYNC,"Agile Planning, Implementation, and Risk Management",3.0,Ei Thandar Khaing
+PDWD-APM,9,7,PDWD-APM-AS03,AS,SYNC,"Assignment on Agile Planning, Implementation, and Risk Management",3.0,Ei Thandar Khaing
+PDWD-APM,10,8,PDWD-APM-FC04,FC,SYNC,Advanced Scrum Practices and Agile Project Execution.  | Agile Continuous Improvement and Growth,3.0,Ei Thandar Khaing
+PDWD-APM,11,9,PDWD-APM-AS04,AS,SYNC,Assignment on Advanced Scrum Practices and Agile Project Execution. | Assignment on Agile Continuous Improvement and Growth,3.0,Ei Thandar Khaing
+PDWD-APM,12,10,PDWD-APM-PI01,PI,ASYNC,Assignment Review and Feedback incorporation,3.0,NA
+PDWD-APM,13,11,PDWD-APM-PI02,PI,ASYNC,Assignment Review and Feedback incorporation,3.0,NA
+PDWD-APM,14,12,PDWD-APM-SA01,SA,SYNC,Summative Assessment (Per learner),0.5,Ei Thandar Khaing
+PDWD-CPL,1,1,PDWD-CPL-PP01,PP,SYNC,"Mentoring Support – Project Kickoff and Planning | Introduction to the capstone project goals, requirements, and timeline. | Discussion of project scope, deliverables, and constraints.",3.0,Ei Thandar Khaing
+PDWD-CPL,2,1,PDWD-CPL-PI01,PI,ASYNC,Mentoring Support – Formulate the system requirements specifications,4.0,NA
+PDWD-CPL,3,2,PDWD-CPL-AP01,AP,ASYNC,Additional Practice-Complete all the pending works,11.0,NA
+PDWD-CPL,4,3,PDWD-CPL-PP02,PP,SYNC,"Mentoring Support – Design and Architecture | Creation of project wireframes, mock ups, and prototypes. | Discussion of system architecture and technology stack selection.",3.0,Ei Thandar Khaing
+PDWD-CPL,5,3,PDWD-CPL-PI02,PI,ASYNC,Mentoring Support – Develop prototypes and UMLs,4.0,NA
+PDWD-CPL,6,4,PDWD-CPL-AP02,AP,ASYNC,Additional Practice-Complete all the pending works,11.0,NA
+PDWD-CPL,7,5,PDWD-CPL-PP03,PP,SYNC,"Mentoring Support – Design and Architecture | Planning for database design, API endpoints, and user authentication. | Review of design decisions and adjustments based on feedback.",3.0,Ei Thandar Khaing
+PDWD-CPL,8,5,PDWD-CPL-PI03,PI,ASYNC,Mentoring Support – Implement database design and authentication and authorisation.,4.0,NA
+PDWD-CPL,9,6,PDWD-CPL-AP03,AP,ASYNC,Additional Practice-Complete all the pending works,11.0,NA
+PDWD-CPL,10,7,PDWD-CPL-PP04,PP,SYNC,Mentoring Support – Development Phase | Review of design decisions and adjustments based on feedback.,3.0,Ei Thandar Khaing
+PDWD-CPL,11,7,PDWD-CPL-PI04,PI,ASYNC,Mentoring Support – Implementation of core features and functionalities according to the project plan,4.0,NA
+PDWD-CPL,12,8,PDWD-CPL-AP04,AP,ASYNC,Additional Practice-Complete all the pending works,11.0,NA
+PDWD-CPL,13,9,PDWD-CPL-PP05,PP,SYNC,"Mentoring Support – Development Phase | Review of project setup, coding standards, documentation practices, and implementation",3.0,Ei Thandar Khaing
+PDWD-CPL,14,9,PDWD-CPL-PI05,PI,ASYNC,Mentoring Support – Troubleshooting and debugging initial development issues.,4.0,NA
+PDWD-CPL,15,10,PDWD-CPL-AP05,AP,ASYNC,Additional Practice-Complete all the pending works,11.0,NA
+PDWD-CPL,16,11,PDWD-CPL-PP06,PP,SYNC,Mentoring Support – Development Phase | Review of user interface and user experience,3.0,Ei Thandar Khaing
+PDWD-CPL,17,11,PDWD-CPL-PI06,PI,ASYNC,Mentoring Support – Refinement of user interface elements and user experience.,4.0,NA
+PDWD-CPL,18,12,PDWD-CPL-AP06,AP,ASYNC,Additional Practice-Complete all the pending works,11.0,NA
+PDWD-CPL,19,13,PDWD-CPL-PP07,PP,SYNC,Mentoring Support – Development Phase | Validating the backend design,3.0,Ei Thandar Khaing
+PDWD-CPL,20,13,PDWD-CPL-PI07,PI,ASYNC,Mentoring Support – Continue development and integration of additional features,4.0,NA
+PDWD-CPL,21,14,PDWD-CPL-AP07,AP,ASYNC,Additional Practice-Complete all the pending works,11.0,NA
+PDWD-CPL,22,15,PDWD-CPL-PP08,PP,SYNC,Mentoring Support – Testing Phase | Validating the implemented functionalities,3.0,Ei Thandar Khaing
+PDWD-CPL,23,15,PDWD-CPL-PI08,PI,ASYNC,"Mentoring Support – Overview of testing strategies, including unit testing, integration testing, and end-to-end testing. | Mentoring Support – Deployment Phase | Discussion of deployment options and deployment process.",4.0,NA
+PDWD-CPL,24,16,PDWD-CPL-AP08,AP,ASYNC,Additional Practice-Complete all the pending works,11.0,NA
+PDWD-CPL,25,17,PDWD-CPL-PI09,PI,ASYNC,"Mentoring Support – Conduct thorough testing of the application to ensure functionality, usability, and performance.",4.0,NA
+PDWD-CPL,26,18,PDWD-CPL-AP09,AP,ASYNC,Additional Practice-Complete all the pending works,12.0,NA
+PDWD-CPL,27,19,PDWD-CPL-SA01,SA,SYNC,Summative Assessment (Per learner),0.5,Ei Thandar Khaing
