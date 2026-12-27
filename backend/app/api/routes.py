@@ -77,11 +77,20 @@ def _run_request(request_id):
     finally:
         db.close()
 
+def _dispatch_request(background: BackgroundTasks, request_id):
+    import os
+    if os.getenv("VERCEL"):
+        _run_request(request_id)
+    else:
+        background.add_task(_run_request, request_id)
+
+
 @router.post("/requests", status_code=202)
 def create_request(payload: SchedulingRequestCreate, background: BackgroundTasks, db: Session = Depends(get_db)):
     item = SchedulingRequest(**payload.model_dump())
     db.add(item); db.commit(); db.refresh(item)
-    background.add_task(_run_request, item.id)
+    _dispatch_request(background, item.id)
+    db.refresh(item)
     return {"id": str(item.id), "status": item.status, "message": "Request accepted; orchestration started."}
 
 @router.get("/requests")
@@ -173,7 +182,7 @@ def get_stats(db: Session = Depends(get_db)):
 @router.post("/requests/{request_id}/run", status_code=202)
 def rerun_request(request_id: uuid.UUID, background: BackgroundTasks, db: Session = Depends(get_db)):
     if not db.get(SchedulingRequest, request_id): raise HTTPException(404, "Request not found")
-    background.add_task(_run_request, request_id)
+    _dispatch_request(background, request_id)
     return {"id": str(request_id), "message": "Scheduling rerun accepted."}
 
 
@@ -290,7 +299,7 @@ async def import_course_csv(request: Request, background: BackgroundTasks, file:
             if not item.sync_session_days and not item.async_session_days: raise ValueError(f"No permitted days for {item.course_name}")
             db.add(item); created.append(item)
         db.commit()
-        for item in created: db.refresh(item); background.add_task(_run_request, item.id)
+        for item in created: db.refresh(item); _dispatch_request(background, item.id)
         return {"created": len(created), "request_ids": [str(x.id) for x in created]}
     except Exception as exc:
         db.rollback(); raise HTTPException(400, str(exc))
@@ -327,7 +336,7 @@ async def webhook_scheduling_request(request: Request, background: BackgroundTas
     try: payload = SchedulingRequestCreate.model_validate_json(body)
     except Exception as exc: raise HTTPException(422, str(exc))
     item = SchedulingRequest(**payload.model_dump())
-    db.add(item); db.commit(); db.refresh(item); background.add_task(_run_request, item.id)
+    db.add(item); db.commit(); db.refresh(item); _dispatch_request(background, item.id)
     return {"id": str(item.id), "status": item.status}
 
 
@@ -573,7 +582,7 @@ async def import_module_csv(background: BackgroundTasks, file: UploadFile = File
         db.commit()
         for item in created:
             db.refresh(item)
-            background.add_task(_run_request, item.id)
+            _dispatch_request(background, item.id)
         return {"created": len(created), "request_ids": [str(x.id) for x in created]}
     except Exception as exc:
         db.rollback()
