@@ -15,12 +15,13 @@ from app.db.database import Base, SessionLocal, engine
 logger = logging.getLogger(__name__)
 
 # Ensure tables exist (safe no-op if schema.sql already created them) and seed default accounts.
-Base.metadata.create_all(bind=engine)
+# Wrapped in try/except so serverless cold starts don't crash on import with FUNCTION_INVOCATION_FAILED.
 try:
+    Base.metadata.create_all(bind=engine)
     with SessionLocal() as _db:
         ensure_default_users(_db)
-except Exception as exc:  # Avoid crashing cold start if DB is briefly unreachable
-    logger.warning("Default user seeding skipped during startup: %s", exc)
+except Exception as exc:
+    logger.warning("Startup DB initialization/seeding skipped: %s", exc)
 
 app = FastAPI(
     title=settings.app_name,
@@ -48,6 +49,10 @@ def root():
 @app.get("/health")
 def health():
     """Verify API and PostgreSQL connectivity."""
-    with engine.connect() as conn:
-        conn.execute(text("SELECT 1"))
-    return {"status": "healthy", "database": "connected"}
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+        return {"status": "healthy", "database": "connected"}
+    except Exception as exc:
+        logger.error("Health check DB failure: %s", exc)
+        return {"status": "unhealthy", "database": "error", "detail": str(exc)[:300]}
