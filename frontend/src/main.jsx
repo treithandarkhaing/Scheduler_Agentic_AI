@@ -4,10 +4,10 @@ import './style.css';
 import AdminDashboard from './AdminDashboard';
 import ImportPreviewModal from './ImportPreviewModal';
 
-// API base URL: uses VITE_API_URL or localhost:9090 in dev, and relative /api/v1 in production.
-const API = import.meta.env.DEV
-  ? (import.meta.env.VITE_API_URL || 'http://localhost:9090/api/v1')
-  : '/api/v1';
+// API base URL: prefers VITE_API_URL for separate deployments; falls back to localhost in dev or relative /api/v1.
+const API =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? 'http://localhost:9090/api/v1' : '/api/v1');
 
 /** Read the persisted JWT token from localStorage (returns empty string if absent). */
 const getStoredToken = () => {
