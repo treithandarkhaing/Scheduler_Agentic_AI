@@ -1,12 +1,18 @@
+"""Pydantic request and response schemas for Qualifications and Scheduling Requests."""
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from uuid import UUID
-from pydantic import BaseModel, Field, model_validator
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 VALID_DAYS = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"}
 
 
 class QualificationModuleCreate(BaseModel):
+    """Payload for creating a module under a Qualification with Learning Design hours."""
+
     module_order: int = Field(ge=1)
     module_code: str
     module_name: str
@@ -22,6 +28,7 @@ class QualificationModuleCreate(BaseModel):
 
     @model_validator(mode="after")
     def compute_total(self):
+        """Auto-sum total learning hours when not explicitly supplied."""
         if self.total_hours is None:
             self.total_hours = (
                 self.el_hours + self.fc_hours + self.as_hours
@@ -31,6 +38,8 @@ class QualificationModuleCreate(BaseModel):
 
 
 class QualificationCreate(BaseModel):
+    """Payload for registering a new Qualification and optional initial modules."""
+
     code: str
     name: str
     mode: str = "Full-Time"
@@ -41,6 +50,8 @@ class QualificationCreate(BaseModel):
 
 
 class SchedulingRequestCreate(BaseModel):
+    """Payload for creating a COURSE, MODULE, or QUALIFICATION scheduling request."""
+
     request_type: str = Field(pattern="^(COURSE|MODULE|QUALIFICATION)$")
     qualification_id: UUID | None = None
     course_name: str | None = None
@@ -52,6 +63,7 @@ class SchedulingRequestCreate(BaseModel):
     schedule_type: str = "CUSTOM"
     sync_session_days: list[str] = Field(default_factory=list)
     async_session_days: list[str] = Field(default_factory=list)
+    holiday_countries: list[str] = Field(default_factory=list)
     weekday_timing: str | None = "19:00-22:00"
     weekend_timing: str | None = "10:00-13:00"
     instructor_observation: int | None = None
@@ -66,6 +78,7 @@ class SchedulingRequestCreate(BaseModel):
 
     @model_validator(mode="after")
     def validate_request(self):
+        """Enforce cross-field business rules for request type, duration, and days."""
         if self.request_type == "COURSE" and not self.course_name:
             raise ValueError("course_name is required for COURSE requests")
         if self.request_type == "MODULE" and not self.module_code:
@@ -83,6 +96,10 @@ class SchedulingRequestCreate(BaseModel):
 
 
 class SchedulingRequestOut(BaseModel):
+    """Serialized summary of a SchedulingRequest returned by the API."""
+
+    model_config = ConfigDict(from_attributes=True)
+
     id: UUID
     request_type: str
     qualification_id: UUID | None = None
@@ -96,9 +113,7 @@ class SchedulingRequestOut(BaseModel):
     schedule_type: str
     sync_session_days: list[str]
     async_session_days: list[str]
+    holiday_countries: list[str] = Field(default_factory=list)
     weekday_timing: str | None
     weekend_timing: str | None
     status: str
-
-    class Config:
-        from_attributes = True

@@ -1,5 +1,9 @@
+"""Window planning agent wrapping deterministic SOC-to-EOC date calculation."""
+from __future__ import annotations
+
 from datetime import date
-from app.services.scheduling_engine import add_months, calculate_eoc
+
+from app.services.scheduling_engine import calculate_eoc
 
 
 def plan_window(

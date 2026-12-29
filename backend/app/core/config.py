@@ -10,6 +10,11 @@ class Settings(BaseSettings):
     webhook_secret: str = "change-this-webhook-secret"
     cors_origins: str = "http://localhost:5173"
     output_dir: str = "/tmp/scheduler_output" if os.getenv("VERCEL") else "./output"
+    groq_api_key: str = ""
+    groq_model: str = "openai/gpt-oss-120b"
+    jwt_secret: str = "change-this-jwt-secret-in-production"
+    jwt_algorithm: str = "HS256"
+    jwt_expire_minutes: int = 720
     model_config = SettingsConfigDict(env_file=(".env", "../.env"), extra="ignore")
 
     @field_validator("database_url", mode="before")

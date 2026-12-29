@@ -69,10 +69,11 @@ def generate_qualification_sessions(db, request) -> tuple[list[ScheduledSession]
     if not qual.modules:
         raise ValueError(f"Qualification '{qual.code}' has no modules configured.")
 
-    holidays = {
-        h.holiday_date
-        for h in db.query(Holiday).filter(Holiday.holiday_date >= start, Holiday.holiday_date <= end).all()
-    }
+    countries = [str(c).strip().upper() for c in (getattr(request, "holiday_countries", None) or []) if str(c).strip()]
+    hol_q = db.query(Holiday).filter(Holiday.holiday_date >= start, Holiday.holiday_date <= end)
+    if countries:
+        hol_q = hol_q.filter(Holiday.country_code.in_(countries))
+    holidays = {h.holiday_date for h in hol_q.all()}
     sync_wd = {DAY_NAME_TO_NUM[d.lower()[:3]] for d in (request.sync_session_days or [])}
     async_wd = {DAY_NAME_TO_NUM[d.lower()[:3]] for d in (request.async_session_days or [])}
     allowed_wd = sync_wd | async_wd
@@ -120,31 +121,38 @@ def generate_qualification_sessions(db, request) -> tuple[list[ScheduledSession]
             day_groups[t.session_day].append({
                 "session_code": t.session_code,
                 "session_type": norm(t.session_type),
-                "delivery_mode": norm(t.delivery_mode),
+                "delivery_mode": str(t.delivery_mode or "").strip(),
                 "topic_details": t.topic_details,
                 "duration_hours": float(t.duration_hours),
                 "faculty_role": t.faculty_role,
             })
 
-        mod_end = min(end, cursor + timedelta(days=mod.duration_days - 1)) if mod.duration_days else end
-        avail_dates = available_dates_in_window(cursor, mod_end, allowed_wd, holidays, exclude_sundays=True)
-        if not avail_dates:
-            raise ValueError(f"No available dates for module '{mod.module_code}' between {cursor} and {mod_end}.")
+        all_avail = available_dates_in_window(cursor, end, allowed_wd, holidays, exclude_sundays=True)
+        if not all_avail:
+            raise ValueError(f"No available dates for module '{mod.module_code}' between {cursor} and {end}.")
+        avail_dates = all_avail[:mod.duration_days] if (mod.duration_days and mod.duration_days > 0) else all_avail
 
         adjusted_groups, comp_report = compress_ap_day_groups(day_groups, len(avail_dates))
         compression_reports.append({"module_code": mod.module_code, **comp_report})
 
         ordered_group_keys = sorted(adjusted_groups.keys())
+        first_gkey = ordered_group_keys[0]
+        span_needed = ordered_group_keys[-1] - first_gkey + 1
+        use_day_offsets = span_needed <= len(avail_dates) and not comp_report.get("compressed")
+        last_used = avail_dates[0]
         for idx, gkey in enumerate(ordered_group_keys):
-            if idx >= len(avail_dates):
+            slot_idx = (gkey - first_gkey) if use_day_offsets else idx
+            if slot_idx >= len(avail_dates):
                 break
-            s_date = avail_dates[idx]
+            s_date = avail_dates[slot_idx]
+            last_used = s_date
             day_name = DAY_NUM_TO_NAME[s_date.weekday()]
             begin, finish = (weekend_begin, weekend_end) if s_date.weekday() >= 5 else (weekday_begin, weekday_end)
 
             for entry in adjusted_groups[gkey]:
                 session_counter += 1
-                mode_label = "SYNC" if is_synchronous(entry["delivery_mode"]) else "ASYNC"
+                raw_mode = str(entry.get("delivery_mode") or "").strip()
+                mode_label = raw_mode[:40] if raw_mode else ("SYNC" if is_synchronous(raw_mode) else "ASYNC")
                 hrs = float(entry["duration_hours"])
                 all_sessions.append(
                     ScheduledSession(
@@ -168,7 +176,6 @@ def generate_qualification_sessions(db, request) -> tuple[list[ScheduledSession]
                     "duration_hours": hrs,
                 })
 
-        last_used = avail_dates[min(len(ordered_group_keys), len(avail_dates)) - 1]
         cursor = last_used + timedelta(days=1)
 
     if not all_sessions:

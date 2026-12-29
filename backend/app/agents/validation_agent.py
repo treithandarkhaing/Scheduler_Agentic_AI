@@ -1,6 +1,11 @@
-def validate_generated_sessions(sessions):
-    errors = []
-    seen = set()
+"""Validation agent for generated non-qualification course/module sessions."""
+from __future__ import annotations
+
+
+def validate_generated_sessions(sessions) -> list[str]:
+    """Return a list of duplicate-mode or invalid-time errors found in sessions."""
+    errors: list[str] = []
+    seen: set[tuple] = set()
     for s in sessions:
         key = (s.session_date, s.session_mode)
         if key in seen:

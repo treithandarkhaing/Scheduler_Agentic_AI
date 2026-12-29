@@ -48,7 +48,7 @@ TEMPLATES: dict[str, tuple[str, list[str], list[list[str]]]] = {
             "session_type", "delivery_mode", "topic_details", "duration_hours", "faculty_role",
         ],
         [
-            ["PDWD-FED", "1", "1", "PDWD-FED-EL01", "EL", "ASYNC", "Website builders, CMS, Web Development Process", "2", "NA"],
+            ["PDWD-FED", "1", "1", "PDWD-FED-EL01", "EL", "KN-Async", "Website builders, CMS, Web Development Process", "2", "NA"],
         ],
     ),
     "holidays": (
@@ -56,6 +56,14 @@ TEMPLATES: dict[str, tuple[str, list[str], list[list[str]]]] = {
         ["Date", "Public Holiday", "Country"],
         [
             ["2027-01-01", "New Year's Day", "SG"],
+        ],
+    ),
+    "faculty": (
+        "faculty_directory_template.csv",
+        ["name", "role", "email", "active"],
+        [
+            ["Dr. Alex Tan", "Lecturer", "alex.tan@lithan.com", "true"],
+            ["Priya Nair", "Mentor", "priya.nair@lithan.com", "true"],
         ],
     ),
 }

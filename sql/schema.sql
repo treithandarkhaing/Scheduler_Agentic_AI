@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS qualification_modules (
     UNIQUE (qualification_id, module_code)
 );
 CREATE INDEX IF NOT EXISTS ix_qual_modules_qual ON qualification_modules(qualification_id);
+CREATE INDEX IF NOT EXISTS ix_qual_modules_module_code ON qualification_modules(module_code);
 
 -- Topics Master (session templates per module)
 CREATE TABLE IF NOT EXISTS topic_templates (
@@ -41,7 +42,7 @@ CREATE TABLE IF NOT EXISTS topic_templates (
     session_day INTEGER NOT NULL,
     session_code VARCHAR(80),
     session_type VARCHAR(10) NOT NULL,          -- EL, FC, AS, PP, PI, AP, SA
-    delivery_mode VARCHAR(20) NOT NULL,         -- SYNC, ASYNC
+    delivery_mode VARCHAR(40) NOT NULL,         -- e.g. KN-Async, KN-Sync, MS-Sync (M), SYNC, ASYNC
     topic_details TEXT NOT NULL,
     duration_hours NUMERIC(5,2) NOT NULL,
     faculty_role VARCHAR(80),
@@ -64,6 +65,7 @@ CREATE TABLE IF NOT EXISTS scheduling_requests (
     schedule_type VARCHAR(20) DEFAULT 'CUSTOM',
     sync_session_days JSONB NOT NULL DEFAULT '[]'::jsonb,
     async_session_days JSONB NOT NULL DEFAULT '[]'::jsonb,
+    holiday_countries JSONB NOT NULL DEFAULT '[]'::jsonb,
     weekday_timing VARCHAR(100),
     weekend_timing VARCHAR(100),
     instructor_observation INTEGER,
@@ -78,13 +80,17 @@ CREATE TABLE IF NOT EXISTS scheduling_requests (
     external_reference_id VARCHAR(150),
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
+CREATE INDEX IF NOT EXISTS ix_scheduling_requests_qualification_id ON scheduling_requests(qualification_id);
+CREATE INDEX IF NOT EXISTS ix_scheduling_requests_status ON scheduling_requests(status);
 
 CREATE TABLE IF NOT EXISTS holidays (
     id BIGSERIAL PRIMARY KEY,
-    holiday_date DATE NOT NULL UNIQUE,
+    holiday_date DATE NOT NULL,
     holiday_name VARCHAR(200),
-    country_code VARCHAR(10) DEFAULT 'SG'
+    country_code VARCHAR(10) NOT NULL DEFAULT 'SG',
+    CONSTRAINT uq_holiday_date_country UNIQUE (holiday_date, country_code)
 );
+CREATE INDEX IF NOT EXISTS ix_holidays_country_code ON holidays(country_code);
 
 CREATE TABLE IF NOT EXISTS scheduled_sessions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -98,7 +104,7 @@ CREATE TABLE IF NOT EXISTS scheduled_sessions (
     faculty_name VARCHAR(120),
     session_date DATE NOT NULL,
     day_name VARCHAR(12) NOT NULL,
-    session_mode VARCHAR(12) NOT NULL,
+    session_mode VARCHAR(40) NOT NULL,
     start_time VARCHAR(5) NOT NULL,
     end_time VARCHAR(5) NOT NULL,
     session_number INTEGER NOT NULL
@@ -125,4 +131,27 @@ CREATE TABLE IF NOT EXISTS agent_execution_logs (
     outcome VARCHAR(30) NOT NULL,
     details TEXT,
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS ix_agent_execution_logs_request_id ON agent_execution_logs(request_id);
+
+-- Faculty Directory for bulk assignment & clash detection
+CREATE TABLE IF NOT EXISTS faculty_members (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(150) NOT NULL UNIQUE,
+    role VARCHAR(60) NOT NULL DEFAULT 'Lecturer',
+    email VARCHAR(160),
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Users & Role-Based Access Control (ADMIN, PM, LA)
+CREATE TABLE IF NOT EXISTS users (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    username VARCHAR(80) NOT NULL UNIQUE,
+    display_name VARCHAR(150) NOT NULL,
+    email VARCHAR(160),
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL CHECK (role IN ('ADMIN','PM','LA')),
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
